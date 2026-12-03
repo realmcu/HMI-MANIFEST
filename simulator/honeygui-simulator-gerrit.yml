@@ -1,0 +1,26 @@
+manifest:
+
+    remotes:
+      - name: origin
+        url-base: ssh://cn4soc.rtkbf.com:29418
+
+    defaults:
+      remote: origin
+
+    projects:
+      - name: honeygui
+        repo-path: HoneyGUI
+        revision: main
+        clone-depth: 1
+        path: HoneyGUI
+
+      # HoneyGUI's build system looks for the demos at <HoneyGUI>/example;
+      # the public mirrors carry it as a git submodule, Gerrit does not.
+      - name: honeygui-examples
+        repo-path: HoneyGUI-examples
+        revision: master
+        clone-depth: 1
+        path: HoneyGUI/example
+
+    self:
+        path: .manifest

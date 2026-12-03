@@ -19,6 +19,8 @@ Accordingly, every open-sourced project provides up to three manifests:
 - [Prerequisites](#prerequisites)
 - [Project maturity](#project-maturity)
 - [Repository layout](#repository-layout)
+- [Simulator manifests (`simulator/`)](#simulator-manifests-simulator)
+  - [HoneyGUI PC simulator](#honeygui-pc-simulator)
 - [Watch](#watch)
   - [RTL8773GTP Watch 360360](#rtl8773gtp-watch-360360)
 - [Dashboard](#dashboard)
@@ -94,6 +96,7 @@ may change without notice.
 - `chargebox/`: charging-case manifests
 - `lvgl/`: LVGL HMI manifests
 - `demo/`: manifests for demo and sample projects (CLAW, z2plus, 8189 NIC, etc.)
+- `simulator/`: manifests for PC simulator workspaces (HoneyGUI)
 - `autotest/`: manifests used only by automated tests
 - `test/`: temporary manifests for development and debugging (personal branches, EVB bring-up, etc.); not recommended for external users
 - `scripts/`: release verification scripts
@@ -102,6 +105,57 @@ Product directories use lowercase names. Every manifest has an explicit source s
 `-gerrit`, `-gitee`, or `-github`; channel variants are not separate directories.
 
 > When using these files, pass the matching relative path to `--mf`, for example `--mf demo/rtl8773g-claw-gerrit.yml`.
+
+## Simulator manifests (`simulator/`)
+
+---
+
+### HoneyGUI PC simulator
+
+A PC-only HoneyGUI workspace: the engine plus the demo applications under
+`HoneyGUI/example`, which is where HoneyGUI's SCons/CMake build looks for demos.
+The public mirrors publish `example` as a git submodule, so no manifest is
+needed there — a recursive clone fetches both repositories.
+
+**GitHub (public):**
+```bash
+git clone --recursive https://github.com/realmcu/HoneyGUI.git
+```
+
+**Gitee (public):**
+```bash
+git clone --recursive https://gitee.com/realmcu/HoneyGUI.git
+```
+
+**Internal Gerrit:**
+```bash
+mkdir <workspace> && cd <workspace>
+west init -m ssh://cn4soc.rtkbf.com:29418/hmi/manifest --mr master --mf simulator/honeygui-simulator-gerrit.yml .
+west update
+```
+
+**Build and run (Linux/WSL):**
+```bash
+cd HoneyGUI/simulator/win32
+scons
+./gui
+```
+
+**Build and run (Windows, MinGW-w64):**
+```cmd
+cd HoneyGUI\simulator\win32
+scons
+gui.exe
+```
+
+The checked-in `.config` builds the Image Widget demo. To pick another demo,
+run `menuconfig ../../Kconfig.gui` from `simulator/win32` before building; the
+demo list comes from `HoneyGUI/example/Kconfig`, so it only appears when the
+examples repository is present. `scons -c` cleans the build. Linux links against
+the system SDL2 (`libsdl2-dev`); Windows links against the prebuilt SDL2 under
+`HoneyGUI/lib/sim`.
+
+---
 
 ## Watch
 
