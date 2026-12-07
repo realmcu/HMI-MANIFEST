@@ -23,7 +23,7 @@ manifest:
         path: ameba-rtos/component/ui/HoneyGUI
 
       - name: honeygui
-        revision: master
+        revision: main
         repo-path: realmcu/HoneyGUI
         path: ameba-rtos/component/ui/HoneyGUI/honeygui
 

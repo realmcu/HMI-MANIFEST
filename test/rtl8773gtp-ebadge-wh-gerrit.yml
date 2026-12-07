@@ -43,7 +43,7 @@ manifest:
 
       - name: honeygui
         repo-path: HoneyGUI
-        revision: master
+        revision: main
         path: zephyrproject/modules/honeygui
 
       - name: hmi

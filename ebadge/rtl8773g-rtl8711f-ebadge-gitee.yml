@@ -31,7 +31,7 @@ manifest:
       - name: honeygui
         remote: gitee
         repo-path: realmcu/HoneyGUI
-        revision: master
+        revision: main
         path: zephyrproject/modules/honeygui
         
       - name: display

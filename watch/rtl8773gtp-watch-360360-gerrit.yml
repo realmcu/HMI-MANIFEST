@@ -44,7 +44,7 @@ manifest:
 
       - name: honeygui
         repo-path: HoneyGUI
-        revision: master
+        revision: main
         clone-depth: 1
         path: zephyrproject/modules/honeygui
 
