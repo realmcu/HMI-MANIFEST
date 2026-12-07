@@ -41,6 +41,12 @@ manifest:
         revision: main
         path: zephyrproject/modules/honeygui
 
+      - name: honeygui-examples
+        repo-path: HoneyGUI-examples
+        revision: master
+        clone-depth: 1
+        path: zephyrproject/modules/honeygui/example
+
       - name: hmi
         repo-path: HoneyRepo/hmi
         revision: RTL8783GBF-HONEYGUI
