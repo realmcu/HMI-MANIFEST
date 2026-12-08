@@ -30,8 +30,13 @@ manifest:
 
       - name: display
         repo-path: realmcu/display
-        revision: master
+        revision: rtl87x3g/hmi
         path: zephyrproject/modules/display
+
+      - name: display-device
+        repo-path: realmcu/hmi-device
+        revision: rtl87x3g-m8102301-qspi-lcd-auto-detect-360360
+        path: zephyrproject/modules/display/device
 
       - name: hmi
         repo-path: realmcu/hmi
