@@ -1,0 +1,17 @@
+manifest:
+
+    remotes:
+      - name: origin
+        url-base: https://gitee.com
+
+    defaults:
+      remote: origin
+
+    projects:
+      - name: rtl8762d-hmi-sdk
+        repo-path: realmcu/rtl8762d-hmi-sdk
+        revision: master
+        path: sdk
+
+    self:
+        path: .manifest

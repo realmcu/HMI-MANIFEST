@@ -1,0 +1,17 @@
+manifest:
+
+    remotes:
+      - name: origin
+        url-base: ssh://cn4soc.rtkbf.com:29418
+
+    defaults:
+      remote: origin
+
+    projects:
+      - name: honeycomb
+        repo-path: HoneyComb
+        revision: sbee2-sdk-v0
+        path: honeycomb
+
+    self:
+        path: .manifest

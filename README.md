@@ -23,6 +23,8 @@ Accordingly, every open-sourced project provides up to three manifests:
   - [HoneyGUI PC simulator](#honeygui-pc-simulator)
 - [Watch](#watch)
   - [RTL8773GTP Watch 360360](#rtl8773gtp-watch-360360)
+- [Wristband](#wristband)
+  - [RTL8762D Wristband](#rtl8762d-wristband)
 - [Dashboard](#dashboard)
   - [RTL8773E Dashboard](#rtl8773e-dashboard)
   - [RTL8773G Dashboard](#rtl8773g-dashboard)
@@ -76,6 +78,7 @@ and require a key registered on the Gerrit server. If a public manifest still li
 | RTL8773G + RTL8711F eBadge | In development |
 | RTL8721F Dashboard | In development |
 | RTL8762D LVGL HMI | In development |
+| RTL8762D Wristband | In development |
 | RTL8773E eBadge | Internal use |
 | RTL8773G eBadge | Internal use |
 | RTL8783GBF eBadge | Internal use |
@@ -89,6 +92,7 @@ may change without notice.
 ## Repository layout
 
 - `watch/`: watch manifests
+- `wristband/`: wristband manifests
 - `dashboard/`: dashboard manifests grouped by chip family
 - `ebadge/`: eBadge manifests grouped by chip family
 - `deskmate/`: deskmate manifests
@@ -231,6 +235,37 @@ python -m pip install -r zephyrproject\zephyr\scripts\requirements-base.txt
 cmake -S applications -B applications\build-venv -G Ninja -DBOARD=rtl87x3g_evb -DPython3_EXECUTABLE="%CD%\.venv\Scripts\python.exe"
 cmake --build applications\build-venv --parallel 8
 ```
+
+---
+
+## Wristband
+
+### RTL8762D Wristband
+
+Wristband application workspace for the RTL8762D.
+
+| Component | Internal Gerrit | Gitee |
+| --- | --- | --- |
+| SDK | `HoneyComb` (`sbee2-sdk-v0`) → `honeycomb/` | `realmcu/rtl8762d-hmi-sdk` (`master`) → `sdk/` |
+
+The manifests currently mount only the SDK. The wristband application project
+will be added once its repository and branch are available.
+
+**Internal Gerrit:**
+```bash
+mkdir <workspace> && cd <workspace>
+west init -m ssh://cn4soc.rtkbf.com:29418/hmi/manifest --mr master --mf wristband/rtl8762d-wristband-gerrit.yml .
+west update
+```
+
+**Gitee (public):**
+```bash
+mkdir <workspace> && cd <workspace>
+west init -m git@gitee.com:realmcu/hmi-manifest.git --mr master --mf wristband/rtl8762d-wristband-gitee.yml .
+west update
+```
+
+**GitHub:** not open-sourced yet
 
 ---
 
