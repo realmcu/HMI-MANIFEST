@@ -3,6 +3,8 @@ manifest:
     remotes:
       - name: origin
         url-base: https://gitee.com
+      - name: gerrit
+        url-base: ssh://cn4soc.rtkbf.com:29418
 
     defaults:
       remote: origin
@@ -12,6 +14,12 @@ manifest:
         repo-path: realmcu/rtl8762d-hmi-sdk
         revision: master
         path: sdk
+
+      - name: hmi
+        remote: gerrit
+        repo-path: HoneyRepo/hmi
+        revision: rtl8762d-wristband
+        path: wristband
 
     self:
         path: .manifest
