@@ -324,8 +324,8 @@ west update
 **Build:**
 ```bash
 python3 zephyrproject/realtek-app/fetch_assets.py
-cd zephyrproject/realtek-app/applications/dashboard
-west build -b rtl87x3g_evb
+cd dashboard
+west build -b rtl87x3g_sample -p
 ```
 
 ---
@@ -344,14 +344,14 @@ west update
 **Gitee (public):**
 ```bash
 mkdir <workspace> && cd <workspace>
-west init -m git@gitee.com:realmcu/hmi-manifest.git --mr master --mf dashboard/rtl8721f-dashboard-gitee.yml .
+west init -m https://gitee.com/realmcu/hmi-manifest.git --mr master --mf dashboard/rtl8721f-dashboard-gitee.yml .
 west update
 ```
 
 **GitHub (public):**
 ```bash
 mkdir <workspace> && cd <workspace>
-west init -m git@github.com:realmcu/HMI-MANIFEST.git --mr master --mf dashboard/rtl8721f-dashboard-github.yml .
+west init -m https://github.com/realmcu/HMI-MANIFEST.git --mr master --mf dashboard/rtl8721f-dashboard-github.yml .
 west update
 ```
 

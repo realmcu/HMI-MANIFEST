@@ -25,22 +25,22 @@ manifest:
 
       - name: display
         repo-path: realmcu/display
-        revision: 9743576b3ca8bc168e01e04fb6bb1d74c4d0daad
+        revision: 065554ed6e6ae1299d09d784adbc4ed2197d7bf6
         path: zephyrproject/modules/display
 
       - name: device
         repo-path: realmcu/hmi-device
-        revision: dev
+        revision: 10aba68cae5a85529f01569857daba2a84c9e7f8
         path: zephyrproject/modules/display/device
 
       - name: honeygui
         repo-path: realmcu/HoneyGUI
-        revision: 4479a03f13bb577fa0a4693115f732c16f3f9ca2
+        revision: f34605ba07beb17a56526bf68d8626e5e12bff82
         path: zephyrproject/modules/honeygui
 
       - name: hmi
         repo-path: realmcu/hmi
-        revision: 2c8e763946b0660786e30b3c862a6757d06b7105
+        revision: 9b6eee25a4efdbed02f99605767244fe68466fa9
         path: dashboard
 
       - name: honeygui-dashboard-ui
