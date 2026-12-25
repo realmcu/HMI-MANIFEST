@@ -1,0 +1,48 @@
+manifest:
+
+    remotes:
+      - name: origin
+        url-base: ssh://cn4soc.rtkbf.com:29418
+
+    defaults:
+      remote: origin
+
+    projects:
+      # Same directory layout as the watch360 workspace: the application is
+      # checked out to applications/ at the workspace root, the SDK stays
+      # under zephyrproject/. Only what is needed to boot to main (plus the
+      # build/flash scripts) is listed here: no display, HoneyGUI, FlashDB,
+      # protocol, posix or ui.
+      - name: zephyr
+        repo-path: HoneyRepo/zephyr
+        revision: realtek-main-v3.7
+        path: zephyr
+        import:
+            path-prefix: zephyrproject
+            name-allowlist:
+              - cmsis
+
+      - name: hal_realtek
+        repo-path: HoneyRepo/zephyr-hal
+        revision: master
+        path: zephyrproject/modules/hal/realtek
+
+      - name: realtek-app
+        repo-path: HoneyRepo/realtek-zephyr-project
+        revision: master
+        path: zephyrproject/realtek-app
+
+      - name: hmi
+        repo-path: HoneyRepo/hmi
+        revision: rtl8783g-wifi-demo
+        path: applications
+
+      - name: hmi-script
+        repo-path: HoneyRepo/hmi
+        revision: script
+        clone-depth: 1
+        path: scripts
+
+
+    self:
+        path: .manifest
