@@ -23,11 +23,13 @@ manifest:
       - name: hmi
         repo-path: realmcu/hmi
         revision: rtl8783g-wifi-demo
+        clone-depth: 1
         path: applications
 
       - name: hmi-script
         repo-path: realmcu/hmi
         revision: script
+        clone-depth: 1
         path: scripts
 
     self:
