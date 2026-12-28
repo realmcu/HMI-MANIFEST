@@ -43,6 +43,7 @@ Accordingly, every open-sourced project provides up to three manifests:
   - [RTL87X2G LVGL HMI](#rtl87x2g-lvgl-hmi)
 - [Demo manifests (`demo/`)](#demo-manifests-demo)
   - [RTL8773G CLAW](#rtl8773g-claw)
+  - [RTL8783G Wi-Fi demo](#rtl8783g-wifi-demo)
   - [RTL8783G z2plus](#rtl8783g-z2plus)
   - [RTL8773G 8189NIC](#rtl8773g-8189nic)
 - [Automated-test manifests (`autotest/`)](#automated-test-manifests-autotest)
@@ -659,6 +660,34 @@ west update
 ---
 
 ## Demo manifests (`demo/`)
+
+---
+
+### RTL8783G Wi-Fi demo
+
+RTL8783G demo that powers the z2plus Wi-Fi module, connects it to an AP and
+bridges a TCP server on the chip to SDIO. See `applications/README.md` in the
+`rtl8783g-wifi-demo` branch for details, prebuilt images and flash steps.
+
+**GitHub (public):**
+```bash
+mkdir <workspace> && cd <workspace>
+west init -m https://github.com/realmcu/HMI-MANIFEST.git --mr master --mf demo/rtl8783g-wifi-demo-github.yml .
+west update
+```
+
+**Build:**
+```bash
+cd applications
+west build -b rtl87x3g_watch/rtl8783gbf
+```
+
+**Internal Gerrit:**
+```bash
+mkdir <workspace> && cd <workspace>
+west init -m ssh://cn4soc.rtkbf.com:29418/hmi/manifest --mr master --mf demo/rtl8783g-wifi-demo-gerrit.yml .
+west update
+```
 
 ---
 
