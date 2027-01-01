@@ -18,7 +18,6 @@ manifest:
         revision: realtek-main-v3.7
         path: zephyr
         import:
-            file: test.yml
             path-prefix: zephyrproject
             name-allowlist:
               - cmsis
